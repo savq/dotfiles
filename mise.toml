@@ -1,14 +1,14 @@
 [tools]
-deno = "latest"
 julia = "1.12"
+node = "26"
 stylua = "2"
 uv = "latest"
 
 [shell_alias]
-js = "deno"
-
 jl = "julia --project --startup-file=no --quiet"
 pluto = "jl -e 'import Pluto; Pluto.run(;auto_reload_from_file=true)'"
+
+js = "node"
 
 py = "uv run python3"
 pip = "uv pip"

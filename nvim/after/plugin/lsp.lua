@@ -4,7 +4,6 @@ local autocmd = vim.api.nvim_create_autocmd
 vim.lsp.enable {
     'clangd',
     'rust_analyzer',
-    -- 'denols',
     -- 'julials',
     -- 'ocamllsp',
     -- 'svelte',
