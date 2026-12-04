@@ -5,4 +5,5 @@ fish/completions
 fish/conf.d
 fish/fish_variables
 ghostty/themes
+jj/repos
 nvim/spell

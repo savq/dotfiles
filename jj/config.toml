@@ -1,0 +1,8 @@
+#:schema https://docs.jj-vcs.dev/latest/config-schema.json
+
+[ui]
+default-command = "log"
+
+[user]
+name = "Sergio Alejandro Vargas"
+email = "savargasqu+git@unal.edu.co"

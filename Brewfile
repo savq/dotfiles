@@ -1,6 +1,7 @@
 brew "fd"
 brew "fish"
 brew "languagetool" # brew services start languagetool
+brew "jj"
 brew "mise"
 brew "neovim"
 brew "pandoc"
