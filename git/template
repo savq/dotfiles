@@ -1,17 +1,11 @@
 
-# type[(scope)][!]: Description
+# type[(scope)]: Short description in the imperative tense
+# where type can be: feat, fix, refactor, etc.
 
-# TYPES:
-# feat     Add new feature
-# fix      Patch bug
-# refactor Change that neither adds features nor fixes bugs
-# build    Change build system
-# docs     Change documentation
-# style    Update formatting
-# test     Add/Update tests
+# BODY:
+# - Explain the change.
+# - If there are multiple changes, write a list.
+# - Use the imperative tense.
 
-# BODY:    Explain change. Use the imperative present tense
-
-
-# FOOTER:  Mention Breaking Changes and reference GitHub issues
-
+# FOOTER:
+# Mention Breaking changes, reference GitHub issues or Jira tickets.
