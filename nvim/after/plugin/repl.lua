@@ -3,7 +3,8 @@ local buf_repl_map = {}
 local function open_repl(repl_cmd)
     return function()
         local buf = vim.fn.bufnr()
-        vim.cmd '12new'
+        local repl_height = math.floor(vim.fn.winheight(0) / 3)
+        vim.cmd(repl_height .. 'new')
         buf_repl_map[buf] = vim.fn.termopen(repl_cmd)
         vim.cmd 'wincmd k'
     end
