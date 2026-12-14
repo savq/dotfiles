@@ -22,12 +22,15 @@ autocmd(
     { pattern = '[vV\x16]*:*', command = 'set conceallevel=1 nocursorcolumn nocursorline nolist', group = group }
 )
 
-autocmd('TextYankPost', { callback = function(_) vim.highlight.on_yank() end, group = group })
+local on_yank = function(_) vim.hl.hl_op { higroup = 'Visual' } end
+autocmd('TextYankPost', { callback = on_yank, group = group })
+autocmd('TextPutPost', { callback = on_yank, group = group })
+
 
 --- Set leadmultispace dynamically
 autocmd({ 'BufEnter', 'BufWinEnter', 'FileType' }, {
     callback = function(_)
-        vim.opt_local.listchars:append { leadmultispace = '┆' .. string.rep(' ', vim.fn.shiftwidth() - 1) }
+        vim.opt_local.listchars:append { leadmultispace = '┆' .. string.rep(' ', vim.bo.shiftwidth - 1) }
     end,
     group = group,
 })

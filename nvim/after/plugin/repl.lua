@@ -10,17 +10,19 @@ local function open_repl(repl_cmd)
     end
 end
 
-local function get_selection(mode)
-    local first, last
-    if mode == 'V' or mode == 'v' then
-        first, last = "'<", "'>"
-    elseif mode == 'char' or mode == 'line' then
+local function get_selection(motion_type)
+    local first, last, region_type
+    if motion_type == 'visual' then
+        first, last = 'v', '.'
+        region_type = vim.fn.mode()
+    else
         first, last = "'[", "']"
+        region_type = ({ char = 'v', line = 'V', block = '\22' })[motion_type]
     end
-    return vim.fn.getregion(vim.fn.getpos(first), vim.fn.getpos(last))
+    return vim.fn.getregion(vim.fn.getpos(first), vim.fn.getpos(last), { type = region_type })
 end
 
-function _send_to_repl(mode)
+local function send_to_repl(mode)
     local lines = get_selection(mode)
     table.insert(lines, '')
     vim.fn.chansend(buf_repl_map[vim.fn.bufnr()], lines) -- :h nvim_list_chans()
@@ -29,8 +31,13 @@ end
 vim.api.nvim_create_user_command('Sterminal', 'horizontal terminal', {})
 vim.api.nvim_create_user_command('Vterminal', 'vertical terminal', {})
 
-vim.keymap.set('n', '<leader>e', ':set operatorfunc=v:lua._send_to_repl<cr>g@', { silent = true })
-vim.keymap.set('v', '<leader>e', ':<c-u>call v:lua._send_to_repl(visualmode())<cr>', { silent = true })
+vim.keymap.set('n', '<leader>e', function()
+    vim.o.operatorfunc = send_to_repl
+    return 'g@'
+end, { expr = true, silent = true })
+
+vim.keymap.set('v', '<leader>e', function() send_to_repl 'visual' end, { silent = true })
+
 vim.keymap.set('n', '<leader>jl', open_repl { 'julia', '--project', '--startup-file=no', '-q' })
 vim.keymap.set('n', '<leader>js', open_repl { 'node' })
 vim.keymap.set('n', '<leader>py', open_repl { 'uv', 'run', 'python3', '-q' })

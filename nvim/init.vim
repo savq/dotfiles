@@ -90,7 +90,7 @@ set colorcolumn=+1
 
 """ Conceal & Whitespace
 set conceallevel=1
-set listchars=eol:~,extends:»,precedes:«,multispace:·,tab:├─,trail:•,nbsp:⎵,
+set listchars=eol:~,extends:»,precedes:«,multispace:·,tab:├─,trail:•,nbsp:⎵
 " NOTE: leadmultispace is set dynamically in after/plugin/ui.lua
 
 """ Folds
