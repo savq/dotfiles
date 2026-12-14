@@ -5,10 +5,9 @@ vim.lsp.enable {
     'clangd',
     'rust_analyzer',
     -- 'julials',
-    -- 'ocamllsp',
-    -- 'svelte',
     'tinymist',
     'tsc', -- pnpm install --save-dev typescript@7 typescript-language-server
+    'ty', -- mise use ty # install using mise to avoid lockfile problems
 }
 
 local lsp_augroup = vim.api.nvim_create_augroup('Lsp', {})
@@ -17,8 +16,6 @@ autocmd('LspAttach', {
     callback = function(args)
         -- stylua: ignore
         for name, fn in pairs {
-            DxList = vim.diagnostic.setloclist,
-            DxShow = vim.diagnostic.show,
             LspAction   = lsp_buf.code_action,
             LspDef      = lsp_buf.definition,
             LspFormat   = lsp_buf.format,
@@ -37,6 +34,7 @@ autocmd('LspAttach', {
 
         local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
 
+        -- Format on save
         if
             not client:supports_method 'textDocument/willSaveWaitUntil'
             and client:supports_method 'textDocument/formatting'
@@ -48,20 +46,30 @@ autocmd('LspAttach', {
             })
         end
 
-        autocmd('CursorHold', {
-            buffer = args.buf,
-            callback = function(_)
-                lsp_buf.document_highlight()
-                vim.diagnostic.open_float(nil, { focusable = false })
-            end,
-            group = lsp_augroup,
-        })
+        -- Semantic highlighting
+        if client:supports_method 'textDocument/documentHighlight' then
+            autocmd('CursorHold', {
+                buffer = args.buf,
+                callback = function(_) lsp_buf.document_highlight() end,
+                group = lsp_augroup,
+            })
+        end
+
         autocmd('CursorMoved', {
             buffer = args.buf,
             callback = function(_) lsp_buf.clear_references() end,
             group = lsp_augroup,
         })
     end,
+})
+
+-- Diagnostics
+vim.api.nvim_create_user_command('DxList', vim.diagnostic.setloclist, {})
+vim.api.nvim_create_user_command('DxShow', vim.diagnostic.show, {})
+
+autocmd('CursorHold', {
+    callback = function(_) vim.diagnostic.open_float(nil, { focusable = false }) end,
+    group = lsp_augroup,
 })
 
 -- SERVER SPECIFIC CONFIG
